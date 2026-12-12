@@ -15,14 +15,15 @@
 .mobile-menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) { opacity: 0; transform: scaleX(.3); }
 .mobile-menu-toggle[aria-expanded="true"] .menu-bars span:last-child { transform: translateY(0) rotate(-45deg); }
 @media (max-width: 839px) {
+  :root { --navigation-height: 56px; }
   /* Keep #top and the accessible page heading, with the visible brand in the bar. */
   .site-header { padding-block: 0; }
   .site-header .company-logo, .site-header .site-tagline { display: none; }
   .product-navigation .product-nav-inner {
-    width: 94%; min-height: 84px; column-gap: 8px;
-    grid-template-columns: 64px minmax(0, 1fr) 44px;
+    width: 94%; min-height: 56px; column-gap: 8px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
   }
-  .product-navigation .company-logo.nav-logo { width: 64px; opacity: 1; visibility: visible; pointer-events: auto; }
+  .product-navigation .company-logo.nav-logo { width: 100%; opacity: 1; visibility: visible; pointer-events: auto; }
   .nav-tagline {
     display: block; grid-column: 2; grid-row: 1; color: var(--muted);
     font-size: clamp(.875rem, 3.7vw, 1rem); line-height: 1.35;
@@ -52,7 +53,7 @@
     margin-left: calc(-50% / .94); width: calc(100% / .94);
     display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start;
     gap: 12px; padding: 24px max(6vw, calc((100vw - 540px) / 2)) 28px;
-    max-height: calc(100svh - var(--navigation-height, 84px) - 1px); overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100svh - var(--navigation-height) - 1px); overflow-y: auto; overscroll-behavior: contain;
     border: 0; border-bottom: 1px solid var(--rule); border-radius: 0 0 12px 12px;
     background: var(--menu-background); box-shadow: 0 24px 36px -26px #00000080;
     opacity: .4; visibility: hidden; pointer-events: none;
